@@ -10,3 +10,13 @@ extends Resource
 @export var commanders: Array[CommanderData] = []
 ## Unités propres à la faction, en plus de la base commune.
 @export var unique_units: Array[UnitData] = []
+
+
+func tendency_name() -> String:
+	match tendency:
+		Types.Tendency.OFFENSIVE:
+			return "Offensive"
+		Types.Tendency.DEFENSIVE:
+			return "Défensive"
+		_:
+			return "Équilibrée"

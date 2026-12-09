@@ -6,10 +6,7 @@ extends Node2D
 ## clic sur une case bleue pour se déplacer, sur une case rouge pour attaquer.
 
 const UNIT_VIEW_SCENE := preload("res://scenes/units/unit_view.tscn")
-const TEAM_COLORS := {
-	Types.Team.PLAYER_1: Color("3498db"),
-	Types.Team.PLAYER_2: Color("e74c3c"),
-}
+const TEAM_COLORS := UiStyle.TEAM_COLORS
 ## Factions utilisées par la démo si la préparation n'a pas été faite.
 const DEMO_FACTIONS := {
 	Types.Team.PLAYER_1: &"androphibiens",
@@ -52,7 +49,12 @@ func _setup_teams() -> void:
 		if camp == null:
 			camp = CampLayout.create_default()
 		board.apply_camp(team, camp)
-		var placement := ArmyFactory.auto_deploy(army, camp)
+		var placement: Dictionary
+		var saved: Variant = GameSession.valid_deployment(team)
+		if saved != null:
+			placement = saved
+		else:
+			placement = ArmyFactory.auto_deploy(army, camp)
 		for local_cell: Vector2i in placement:
 			var unit := UnitState.new(placement[local_cell], team)
 			board.place_unit(unit, BoardModel.camp_to_board(team, local_cell))

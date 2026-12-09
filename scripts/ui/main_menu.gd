@@ -17,5 +17,4 @@ func _on_demo_pressed() -> void:
 
 
 func _on_prepare_pressed() -> void:
-	GameSession.reset()
-	GameSession.go_to(GameSession.SCENE_ARMY_BUILDER)
+	GameSession.start_preparation()

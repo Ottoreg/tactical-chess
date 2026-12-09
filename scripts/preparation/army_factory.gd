@@ -15,12 +15,18 @@ const DEFAULT_SUB_UNITS := {
 
 static func default_army(faction_id: StringName) -> ArmyComposition:
 	var army := ArmyComposition.new()
-	army.faction = GameDatabase.faction(faction_id)
-	army.commander = army.faction.commanders[0]
+	fill_default(army, GameDatabase.faction(faction_id))
+	return army
+
+
+## Remplit une armée existante avec la composition par défaut.
+static func fill_default(army: ArmyComposition, faction_data: FactionData) -> void:
+	army.faction = faction_data
+	army.commander = faction_data.commanders[0]
+	army.sub_units.clear()
 	for unit_id: StringName in DEFAULT_SUB_UNITS:
 		for i in DEFAULT_SUB_UNITS[unit_id]:
 			army.sub_units.append(GameDatabase.common_unit(unit_id))
-	return army
 
 
 ## Déploiement automatique (étape 4) : commandant sur la première case de niveau 3,

@@ -27,3 +27,6 @@ jobs:
 
       - name: Lancer les tests
         run: godot --headless --path . -s res://tests/run_tests.gd
+
+      - name: Test de fumée des écrans
+        run: godot --headless --path . res://tests/smoke_test.tscn

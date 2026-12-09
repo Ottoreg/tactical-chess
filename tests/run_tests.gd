@@ -122,6 +122,52 @@ func test_auto_deploy_puts_commander_on_level_3() -> void:
 			check(camp.get_level(cell) == 3, "commandant sur une case de niveau 3")
 
 
+func test_army_add_remove_limits() -> void:
+	var army := ArmyComposition.new()
+	army.set_faction(GameDatabase.faction(&"androphibiens"))
+	check(army.commander != null, "choisir une faction sélectionne un commandant")
+	var gardien := GameDatabase.common_unit(&"gardien")
+	for i in 8:
+		check(army.add_unit(gardien), "ajout du gardien %d (garnison %d)" % [i + 1, army.total_garrison()])
+	check(army.total_garrison() == 24, "8 gardiens = 24 de garnison")
+	check(not army.add_unit(GameDatabase.common_unit(&"fantassin")), "garnison pleine : ajout refusé")
+	check(army.remove_unit(gardien) and army.count_of(gardien) == 7, "retrait d'un gardien")
+	army.sub_units.clear()
+	var fantassin := GameDatabase.common_unit(&"fantassin")
+	for i in GameRules.MAX_SUB_UNITS:
+		army.add_unit(fantassin)
+	check(not army.add_unit(fantassin), "15 sous-unités maximum")
+	check(army.unit_count() == GameRules.ARMY_SIZE, "commandant + 15 sous-unités = 16")
+
+
+func test_army_change_faction() -> void:
+	var army := ArmyFactory.default_army(&"pantomorphes")
+	var size := army.sub_units.size()
+	army.set_faction(GameDatabase.faction(&"provecteens"))
+	check(army.commander == army.faction.commanders[0], "le commandant suit la faction")
+	check(army.sub_units.size() == size, "les unités communes sont conservées")
+	check(army.validate().is_empty(), "armée toujours valide après changement")
+
+
+func test_deployment_rules() -> void:
+	var camp := CampLayout.create_default()
+	var army := ArmyFactory.default_army(&"provecteens")
+	var placement := ArmyFactory.auto_deploy(army, camp)
+	check(DeploymentRules.validate(army, camp, placement).is_empty(), "placement auto valide")
+	# Commandant déplacé sur une case de niveau 1 : refusé.
+	var bad := placement.duplicate()
+	var commander_cell: Vector2i = camp.commander_cells()[0]
+	var other_cell := Vector2i(0, 0) if commander_cell != Vector2i(0, 0) else Vector2i(1, 0)
+	bad[commander_cell] = bad[other_cell]
+	bad[other_cell] = army.commander
+	check(not DeploymentRules.validate(army, camp, bad).is_empty(), "commandant hors niveau 3 refusé")
+	# Une unité manquante : refusé.
+	var incomplete := placement.duplicate()
+	incomplete.erase(Vector2i(0, 1))
+	check(not DeploymentRules.validate(army, camp, incomplete).is_empty(), "unité non placée refusée")
+	check(not DeploymentRules.validate(army, camp, {}).is_empty(), "placement vide refusé")
+
+
 # --- Combat & victoire -------------------------------------------------------
 
 func test_height_modifier() -> void:
