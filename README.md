@@ -1,5 +1,7 @@
 # Tactical Chess
 
+**▶ Jouer dans le navigateur : https://ottoreg.github.io/tactical-chess/**
+
 Jeu de stratégie au tour par tour, développé avec **Godot 4.7** (GDScript).
 
 Deux armées de 16 unités s'affrontent sur un plateau 8x8 à niveaux, dans le monde de Heraclaw.
@@ -29,12 +31,16 @@ Toutes les constantes de règles sont centralisées dans `scripts/core/game_rule
 2. Lancer Godot, cliquer sur **Importer** et choisir le fichier `project.godot` à la racine du repo.
 3. Appuyer sur **F5** pour lancer le jeu.
 
-Le menu principal propose une **bataille de démo** jouable à deux sur le même écran
-(armées et camps par défaut). Les écrans de préparation sont encore des placeholders.
+Le menu principal propose :
+- **Préparer une partie** : chaque joueur, l'un après l'autre, choisit sa faction et son commandant,
+  compose son armée (garnison), crée son camp puis place ses unités, avant la bataille ;
+- **Bataille de démo** : bataille directe avec des armées et des camps par défaut.
 
 ## Jouer dans le navigateur
 
-Le jeu est exporté pour le Web (preset « Web » dans `export_presets.cfg`, sans threads pour être
+Le jeu est en ligne sur **https://ottoreg.github.io/tactical-chess/**.
+
+Il est exporté pour le Web (preset « Web » dans `export_presets.cfg`, sans threads pour être
 compatible avec n'importe quel hébergeur statique) et publié automatiquement sur **GitHub Pages**
 à chaque push sur `main` (workflow `.github/workflows/web.yml`).
 
@@ -80,17 +86,19 @@ par une vue 3D ou isométrique sans toucher aux règles.
 ```sh
 godot --headless --import
 godot --headless -s res://tests/run_tests.gd
+godot --headless res://tests/smoke_test.tscn   # ouvre chaque écran
 ```
 
 Les tests tournent aussi automatiquement sur GitHub Actions à chaque pull request.
 
-## Points à clarifier dans le GDD
+## Règles validées (hors GDD)
 
-- **Limite de garnison** de l'armée : valeur provisoire `MAX_GARRISON = 24` dans `game_rules.gd`.
-- **Camp** : « au minimum 15 cases de niveau 1 et 1 de niveau 3 » a été interprété comme
-  « toutes les cases sont au moins de niveau 1, et au moins une est de niveau 3 » (sinon le total de 26 serait inatteignable).
-- **Valeur de l'avantage de hauteur** et formule de dégâts : provisoires (`HEIGHT_ADVANTAGE = 1`).
-- **Déplacement** : distance « type roi » (diagonales comprises) en attendant les règles par unité.
-- **Statistiques des unités** : valeurs indicatives déduites des descriptions du GDD.
-- **Noms des commandants androphibiens** : à définir.
-- Monétisation et plateau physique connecté : hors périmètre de ce squelette.
+Ces points n'étaient pas fixés par le GDD et ont été validés le 9 décembre 2026 :
+
+- **Garnison maximale** de l'armée : 24 (`MAX_GARRISON`), pour 15 sous-unités au plus.
+- **Camp** : toutes les cases sont au moins de niveau 1, au moins une est de niveau 3, total ≤ 26.
+- **Avantage de hauteur** : ±1 fixe, quel que soit l'écart de niveau (`HEIGHT_ADVANTAGE`).
+- **Déplacement** : comme un roi (diagonales comprises), avec une portée propre à chaque unité.
+
+Restent à définir : statistiques définitives des unités, formule de dégâts, noms des commandants
+androphibiens. Monétisation et plateau physique connecté sont hors périmètre pour l'instant.

@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/preparation/preparation_step.gd" id="1_step"]
+[ext_resource type="Script" path="res://scripts/preparation/camp_editor.gd" id="1_script"]
 
 [node name="CampEditor" type="Control"]
 layout_mode = 3
@@ -9,10 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_step")
-step = 2
-previous_scene = "res://scenes/preparation/army_builder.tscn"
-next_scene = "res://scenes/preparation/deployment.tscn"
+script = ExtResource("1_script")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -30,38 +27,86 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 48
-theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 48
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
 
 [node name="VBox" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Étape 3 : création du camp"
+theme_override_font_sizes/font_size = 30
+text = "Titre"
 
-[node name="Description" type="Label" parent="Margin/VBox"]
+[node name="Help" type="Label" parent="Margin/VBox"]
 layout_mode = 2
+text = "Clique sur une case pour changer son niveau (1 → 2 → 3 → 1). Il faut au moins une case de niveau 3 pour le commandant, et le niveau total ne doit pas dépasser 26."
+autowrap_mode = 3
+
+[node name="Center" type="CenterContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
-text = "À implémenter : éditeur 8x2 des niveaux de case (1 à 3), au moins une case de niveau 3, niveau total ≤ 26. Validation : CampLayout.validate()."
+
+[node name="Board" type="VBoxContainer" parent="Margin/VBox/Center"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FrontLabel" type="Label" parent="Margin/VBox/Center/Board"]
+layout_mode = 2
+text = "▲ Ligne avant (côté champ de bataille)"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Margin/VBox/Center/Board"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 8
+
+[node name="BackLabel" type="Label" parent="Margin/VBox/Center/Board"]
+layout_mode = 2
+text = "Ligne arrière"
+horizontal_alignment = 1
+
+[node name="Summary" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Errors" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
 autowrap_mode = 3
 
 [node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 12
 
 [node name="BackButton" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
+custom_minimum_size = Vector2(150, 44)
 text = "Retour"
+
+[node name="ResetButton" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(150, 44)
+text = "Réinitialiser"
+
+[node name="Spacer" type="Control" parent="Margin/VBox/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="NextButton" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
+custom_minimum_size = Vector2(150, 44)
 text = "Suivant"
+

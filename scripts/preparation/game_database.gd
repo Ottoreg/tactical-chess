@@ -31,3 +31,13 @@ static func all_factions() -> Array[FactionData]:
 
 static func common_unit(id: StringName) -> UnitData:
 	return load(COMMON_UNIT_PATHS[id]) as UnitData
+
+
+## Unités recrutables par une faction : la base commune puis ses unités uniques.
+static func available_units(faction_data: FactionData) -> Array[UnitData]:
+	var result: Array[UnitData] = []
+	for id: StringName in COMMON_UNIT_PATHS:
+		result.append(common_unit(id))
+	if faction_data != null:
+		result.append_array(faction_data.unique_units)
+	return result

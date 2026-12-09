@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/preparation/preparation_step.gd" id="1_step"]
+[ext_resource type="Script" path="res://scripts/preparation/army_builder.gd" id="1_script"]
 
 [node name="ArmyBuilder" type="Control"]
 layout_mode = 3
@@ -9,10 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_step")
-step = 0
-previous_scene = "res://scenes/main/main.tscn"
-next_scene = "res://scenes/preparation/camp_editor.tscn"
+script = ExtResource("1_script")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1
@@ -30,38 +27,124 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 48
-theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 48
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 32
 
 [node name="VBox" type="VBoxContainer" parent="Margin"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
 [node name="Title" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Étapes 1 et 2 : faction, commandant et sous-unités"
+theme_override_font_sizes/font_size = 30
+text = "Titre"
 
-[node name="Description" type="Label" parent="Margin/VBox"]
+[node name="Columns" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
-text = "À implémenter : choix de la faction (Pantomorphes, Provectéens, Androphibiens), du commandant unique, puis des sous-unités (répétables) dans la limite de garnison. Validation : ArmyComposition.validate()."
+theme_override_constants/separation = 32
+
+[node name="Left" type="VBoxContainer" parent="Margin/VBox/Columns"]
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+theme_override_constants/separation = 10
+
+[node name="FactionHeader" type="Label" parent="Margin/VBox/Columns/Left"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Faction"
+
+[node name="FactionList" type="HBoxContainer" parent="Margin/VBox/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FactionDescription" type="Label" parent="Margin/VBox/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+autowrap_mode = 3
+
+[node name="CommanderHeader" type="Label" parent="Margin/VBox/Columns/Left"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Commandant"
+
+[node name="CommanderList" type="VBoxContainer" parent="Margin/VBox/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CommanderDescription" type="Label" parent="Margin/VBox/Columns/Left"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(420, 0)
+theme_override_colors/font_color = Color(0.75, 0.75, 0.75, 1)
+autowrap_mode = 3
+
+[node name="Right" type="VBoxContainer" parent="Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="UnitsHeader" type="Label" parent="Margin/VBox/Columns/Right"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Sous-unités"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/VBox/Columns/Right"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="UnitList" type="VBoxContainer" parent="Margin/VBox/Columns/Right/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Summary" type="Label" parent="Margin/VBox/Columns/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Unités"
+
+[node name="Errors" type="Label" parent="Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
 autowrap_mode = 3
 
 [node name="Buttons" type="HBoxContainer" parent="Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 12
 
 [node name="BackButton" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
-text = "Retour"
+custom_minimum_size = Vector2(150, 44)
+text = "Menu"
+
+[node name="DefaultButton" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(180, 44)
+text = "Armée par défaut"
+
+[node name="ClearButton" type="Button" parent="Margin/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(150, 44)
+text = "Vider"
+
+[node name="Spacer" type="Control" parent="Margin/VBox/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="NextButton" type="Button" parent="Margin/VBox/Buttons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 44)
 layout_mode = 2
+custom_minimum_size = Vector2(150, 44)
 text = "Suivant"
+
