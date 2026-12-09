@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CommanderData" format=3]
+
+[ext_resource type="Script" path="res://scripts/factions/commander_data.gd" id="1_commander"]
+
+[resource]
+script = ExtResource("1_commander")
+lore = "Créateur des essences les plus puissantes, dont les vapeurs accroissent les capacités des armées."
+id = &"oleumancien"
+display_name = "L'Oleumancien"
+role = 0
+faction_id = &"pantomorphes"
+garrison_cost = 0
+max_hp = 20
+attack = 4
+defense = 3
+move_range = 1
+attack_range = 1
