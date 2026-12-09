@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/factions/faction_data.gd" id="1_faction"]
+[ext_resource type="Script" path="res://scripts/factions/commander_data.gd" id="2_commander"]
+[ext_resource type="Resource" path="res://data/commanders/pronomorphe.tres" id="3_pronomorphe"]
+[ext_resource type="Resource" path="res://data/commanders/archiphorier.tres" id="4_archiphorier"]
+[ext_resource type="Resource" path="res://data/commanders/oleumancien.tres" id="5_oleumancien"]
+
+[resource]
+script = ExtResource("1_faction")
+id = &"pantomorphes"
+display_name = "Pantomorphes"
+tendency = 0
+description = "Change-formes natifs de Heraclaw, guidés par le Pronomorphe. Faction offensive."
+color = Color(0.78, 0.33, 0.24, 1)
+commanders = Array[ExtResource("2_commander")]([ExtResource("3_pronomorphe"), ExtResource("4_archiphorier"), ExtResource("5_oleumancien")])

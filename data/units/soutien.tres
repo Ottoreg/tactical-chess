@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/unit_data.gd" id="1_unit"]
+
+[resource]
+script = ExtResource("1_unit")
+id = &"soutien"
+display_name = "Soutien"
+description = "Aide ses alliés ; mouvement et défense corrects, attaque faible."
+role = 5
+garrison_cost = 1
+max_hp = 9
+attack = 1
+defense = 2
+move_range = 2
+attack_range = 2

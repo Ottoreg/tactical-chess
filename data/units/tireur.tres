@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/unit_data.gd" id="1_unit"]
+
+[resource]
+script = ExtResource("1_unit")
+id = &"tireur"
+display_name = "Tireur"
+description = "Attaque à distance ; défense et mobilité faibles."
+role = 4
+garrison_cost = 2
+max_hp = 7
+attack = 4
+defense = 1
+move_range = 1
+attack_range = 4

@@ -1,0 +1,28 @@
+# Normalise les fins de ligne (Godot écrit en LF)
+* text=auto eol=lf
+
+# Fichiers texte Godot
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.cfg text eol=lf
+*.import text eol=lf
+*.gdshader text eol=lf
+*.svg text eol=lf
+
+# Binaires (activer Git LFS plus tard si les assets deviennent lourds)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.glb binary
+*.blend binary
+*.fbx binary
+*.res binary
+*.scn binary

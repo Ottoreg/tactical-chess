@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/factions/faction_data.gd" id="1_faction"]
+[ext_resource type="Script" path="res://scripts/factions/commander_data.gd" id="2_commander"]
+[ext_resource type="Resource" path="res://data/commanders/createur_etoile.tres" id="3_createur_etoile"]
+[ext_resource type="Resource" path="res://data/commanders/protecteur.tres" id="4_protecteur"]
+[ext_resource type="Resource" path="res://data/commanders/armurier_nucleen.tres" id="5_armurier_nucleen"]
+
+[resource]
+script = ExtResource("1_faction")
+id = &"provecteens"
+display_name = "Provectéens"
+tendency = 1
+description = "Aliens humanoïdes très anciens à la technologie avancée, réfugiés sur Heraclaw. Faction défensive."
+color = Color(0.33, 0.55, 0.85, 1)
+commanders = Array[ExtResource("2_commander")]([ExtResource("3_createur_etoile"), ExtResource("4_protecteur"), ExtResource("5_armurier_nucleen")])

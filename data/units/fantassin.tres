@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/unit_data.gd" id="1_unit"]
+
+[resource]
+script = ExtResource("1_unit")
+id = &"fantassin"
+display_name = "Fantassin"
+description = "Attaque rapprochée, agile mais faible défensivement."
+role = 1
+garrison_cost = 1
+max_hp = 8
+attack = 3
+defense = 1
+move_range = 3
+attack_range = 1

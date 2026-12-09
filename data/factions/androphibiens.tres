@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FactionData" format=3]
+
+[ext_resource type="Script" path="res://scripts/factions/faction_data.gd" id="1_faction"]
+[ext_resource type="Script" path="res://scripts/factions/commander_data.gd" id="2_commander"]
+[ext_resource type="Resource" path="res://data/commanders/guerrier_mage.tres" id="3_guerrier_mage"]
+[ext_resource type="Resource" path="res://data/commanders/medecin.tres" id="4_medecin"]
+[ext_resource type="Resource" path="res://data/commanders/enchanteur.tres" id="5_enchanteur"]
+
+[resource]
+script = ExtResource("1_faction")
+id = &"androphibiens"
+display_name = "Androphibiens"
+tendency = 2
+description = "Peuple humanoïde proche des salamandres, maîtres de la magie élémentaire et marchands. Faction équilibrée."
+color = Color(0.3, 0.7, 0.5, 1)
+commanders = Array[ExtResource("2_commander")]([ExtResource("3_guerrier_mage"), ExtResource("4_medecin"), ExtResource("5_enchanteur")])

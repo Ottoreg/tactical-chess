@@ -1,0 +1,29 @@
+# Godot 4+
+.godot/
+/android/
+*.translation
+
+# Exports
+/build/
+/export/
+*.apk
+*.aab
+*.pck
+*.zip
+*.exe
+*.x86_64
+*.dmg
+
+# Mono / C# (si utilisé un jour)
+.mono/
+data_*/
+mono_crash.*.json
+*.csproj.old
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

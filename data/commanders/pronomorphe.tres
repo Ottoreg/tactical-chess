@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CommanderData" format=3]
+
+[ext_resource type="Script" path="res://scripts/factions/commander_data.gd" id="1_commander"]
+
+[resource]
+script = ExtResource("1_commander")
+lore = "Pantomorphe originel, porteur de l'ADN de tous les autres. Engendre de nouveaux pantomorphes et communique psychiquement avec toute l'espèce."
+id = &"pronomorphe"
+display_name = "Le Pronomorphe"
+role = 0
+faction_id = &"pantomorphes"
+garrison_cost = 0
+max_hp = 20
+attack = 4
+defense = 3
+move_range = 1
+attack_range = 1

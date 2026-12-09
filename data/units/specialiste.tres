@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/unit_data.gd" id="1_unit"]
+
+[resource]
+script = ExtResource("1_unit")
+id = &"specialiste"
+display_name = "Spécialiste"
+description = "Très polyvalent ; panel d'actions unique qui excelle dans un domaine."
+role = 6
+garrison_cost = 2
+max_hp = 10
+attack = 3
+defense = 2
+move_range = 2
+attack_range = 2

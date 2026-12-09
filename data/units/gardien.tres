@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/unit_data.gd" id="1_unit"]
+
+[resource]
+script = ExtResource("1_unit")
+id = &"gardien"
+display_name = "Gardien"
+description = "Grande résistance et capacité de protection ; attaque et déplacement réduits."
+role = 3
+garrison_cost = 3
+max_hp = 16
+attack = 2
+defense = 5
+move_range = 1
+attack_range = 1

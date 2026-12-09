@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="UnitData" format=3]
+
+[ext_resource type="Script" path="res://scripts/units/unit_data.gd" id="1_unit"]
+
+[resource]
+script = ExtResource("1_unit")
+id = &"combattant"
+display_name = "Combattant"
+description = "Attaque élevée et résistance correcte, mais plutôt lent."
+role = 2
+garrison_cost = 2
+max_hp = 12
+attack = 5
+defense = 3
+move_range = 1
+attack_range = 1
