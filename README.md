@@ -32,6 +32,18 @@ Toutes les constantes de règles sont centralisées dans `scripts/core/game_rule
 Le menu principal propose une **bataille de démo** jouable à deux sur le même écran
 (armées et camps par défaut). Les écrans de préparation sont encore des placeholders.
 
+## Jouer dans le navigateur
+
+Le jeu est exporté pour le Web (preset « Web » dans `export_presets.cfg`, sans threads pour être
+compatible avec n'importe quel hébergeur statique) et publié automatiquement sur **GitHub Pages**
+à chaque push sur `main` (workflow `.github/workflows/web.yml`).
+
+Pré-requis côté GitHub : *Settings > Pages > Build and deployment > Source : GitHub Actions*.
+Pages sur un repo privé nécessite un compte GitHub payant ; sinon il faut rendre le repo public.
+
+Export local : Projet > Exporter > Web (installer d'abord les modèles d'export depuis l'éditeur),
+puis servir le dossier `build/web/` avec un serveur HTTP (par ex. `python3 -m http.server`).
+
 ## Arborescence
 
 ```

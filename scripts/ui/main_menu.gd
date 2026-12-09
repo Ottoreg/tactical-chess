@@ -6,6 +6,8 @@ func _ready() -> void:
 	%DemoButton.pressed.connect(_on_demo_pressed)
 	%PrepareButton.pressed.connect(_on_prepare_pressed)
 	%QuitButton.pressed.connect(get_tree().quit)
+	# Quitter n'a pas de sens dans un navigateur.
+	%QuitButton.visible = not OS.has_feature("web")
 	%DemoButton.grab_focus()
 
 
