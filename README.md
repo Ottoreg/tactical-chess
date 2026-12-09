@@ -1,5 +1,7 @@
 # Tactical Chess
 
+**▶ Jouer dans le navigateur : https://ottoreg.github.io/tactical-chess/**
+
 Jeu de stratégie au tour par tour, développé avec **Godot 4.7** (GDScript).
 
 Deux armées de 16 unités s'affrontent sur un plateau 8x8 à niveaux, dans le monde de Heraclaw.
@@ -36,7 +38,9 @@ Le menu principal propose :
 
 ## Jouer dans le navigateur
 
-Le jeu est exporté pour le Web (preset « Web » dans `export_presets.cfg`, sans threads pour être
+Le jeu est en ligne sur **https://ottoreg.github.io/tactical-chess/**.
+
+Il est exporté pour le Web (preset « Web » dans `export_presets.cfg`, sans threads pour être
 compatible avec n'importe quel hébergeur statique) et publié automatiquement sur **GitHub Pages**
 à chaque push sur `main` (workflow `.github/workflows/web.yml`).
 
